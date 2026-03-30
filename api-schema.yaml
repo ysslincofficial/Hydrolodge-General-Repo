@@ -1,0 +1,281 @@
+openapi: 3.0.4
+info:
+  title: Hydrolodge Server
+  description: Manages the backend logic for the Hydrolodge system
+  version: 0.0.1
+servers:
+  - url: http://localhost:3000
+paths:
+  /HydroLodge/newUser:
+    post:
+      summary: Add new user account
+      requestBody: 
+        reqiured: true
+        content:
+          applicaiton/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '200':
+          description: Success, returns new user object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '500':
+          description: Server-side error
+  /HydroLodge/GetUserAccount:
+    get:
+      summary: Get existing user account
+      requestBody:
+        reqiured: true
+        content:
+          # UNCLEAR
+      responses:
+        '200':
+          desciption: Success, returns requested user object
+          content:
+            applicaiton/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          desciption: Malformed request body
+        '500':
+          desciption: Server-side error
+  /HydroLodge/UpdateUserAccount:
+    put:
+      summary: Update existing user account
+      requestBody:
+        required: true
+        content:
+          applicaiton/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '200':
+          desciption: Success, returns updated user object
+          content:
+            applicaiton/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400': 
+          desciption: Malfored request body
+        '404': 
+          desciption: Cannot find requested user
+        '500': 
+          desciption: Server-side error
+  /HydroLodge/DeleteUserAccount:
+    delete:
+      summary: Delete existing user account
+      requestBody:
+        required: true
+        content:
+          # UNCLEAR
+        responses:
+          '201':
+            desciption: Success, deletion complete
+          '400':
+            desciption: Malformed request body
+          '404':
+            desciption: Cannot find requested user
+          '500':
+            desciption: Server-side error
+  /HydroLodge/newUnitPlant:
+    post:
+      summary: Create new unit plant
+      requestBody:
+        reqiured: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnitPlant'
+      responses:
+        '200':
+          desciption: Success, returns new unit plant object
+        '400':
+          desciption: Malformed request body
+        '500':
+          desciption: Server-side error
+  /HydroLodge/UpdateUnitPlantName:
+    put:
+      summary: Update the name of the unit plant
+      requestBody:
+        required: true
+        content:
+          # UNCLEAR
+      responses:
+        '200':
+          desciption: Success, returns updated unit plant object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnitPlant'
+        '400':
+          desciption: Malfored request body
+        '404':
+          desciption: Cannot find requested unit plant
+        '500':
+          desciption: Server-side error
+  /HydroLodge/DeleteUnitPlant:
+    delete:
+      summary: Delete existing unit plant
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UnitPlant'
+      responses:
+        '200':
+          desciption: Success, deletion complete
+        '400':
+          desciption: Malfored request body
+        '404':
+          desciption: Cannot find requested unit plant
+        '500':
+          desciption: Server-side error
+  /HydroLodge/newUnit:
+    post:
+      summary: Create new unit
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Unit'
+      responses:
+        '200':
+          desciption: Success, returns new unit object
+        '500':
+          desciption: Server-side error
+  /HydroLodge/GetUnit:
+    get:
+      summary: Get existing unit
+      requestBody:
+        required: true
+        content:
+          # UNCLEAR
+      responses:
+        '200':
+          description: Success, returns unit object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unit'
+        '400':
+          description: Malformed request body
+        '404':
+          description: Cannot find requested unit
+        '500':
+          description: Server-side error
+  /HydroLodge/GetUserUnits:
+    get:
+      summary: Gets all units associated with a user ID
+      requestBody:
+        required: true
+        content:
+          # UNCLEAR
+      responses:
+        '200':
+          description: Success, returns array of unit objects # CONFIRM THIS
+          content:
+            # UNCERTAIN
+        '400':
+          description: Malformed request body 
+        '404':
+          description: Cannot find user id 
+        '500':
+          description: Server-side error
+  /HydroLodge/UpdateUnitName:
+    put:
+      summary: Update the name of an existing unit 
+      requestBody:
+        required: true
+        content:
+          # UNCLEAR
+      responses:
+        '200':
+          desciption: Success, returns updated unit object
+          content:
+            applicaiton/json:
+              schema:
+                $ref: '#/components/schemas/Unit'
+        '400':
+          desciption: Malformed request body
+        '404':
+          desciption: Cannot find requested unit
+        '500':
+          desciption: Server-side error
+  /HydroLodge/DeleteUnit:
+    delete:
+      summary: Delete existing unit
+      requestBody:
+        required: true
+        content:
+          # UNCLEAR
+      responses:
+        '200':
+          desciption: Success, deletion complete
+        '400':
+          desciption: Malformed request body
+        '404':
+          desciption: Cannot find requrested unit
+        '500':
+          desciption: Server-side error
+  /HydroLodge/PlantType/:plantTypeID:
+    get:
+      summary: Get existing plant type # CLARIFY
+      parameters:
+        - plantTypeID: id
+          in: path
+          description: PlantType ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          desciption: Success, returns plant tye object
+        '400':
+          desciption: Malfored request body
+        '404':
+          desciption: Cannot find requested plant type
+        '500':
+          desciption: Server-side error
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        userAccountID:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        emailAddress:
+          type: string
+        accountPassword:
+          type: string
+        creationDate:
+          type: datetime
+        lastUpdatedDate:
+          type: datetime
+        # unsure if relation will be included in response object
+    UnitPlant:
+      type: object
+      properties:
+        PlantId:
+          type: integer
+        plantName:
+          type: string
+        creationDate:
+          type: datetime
+        # unsure if relation will be included in response object
+    Unit:
+      type: object
+      properties:
+        unitID:
+          type: integer
+        unitName:
+          type: string
+        creationDate:
+          type: datetime
+        # unsure if relation will be included in response object
+
