@@ -1,11 +1,15 @@
 openapi: 3.0.4
 info:
-  title: Hydrolodge Server
-  description: Manages the backend logic for the Hydrolodge system
+  title: HydroLodge Server
+  description: Manages the backend logic for the HydroLodge system
   version: 0.0.1
 servers:
   - url: http://localhost:3000
 paths:
+  /HydroLodge/logIn:
+    # TO BE CREATED
+  /HydroLodge/logOut:
+    # TO BE CREATED
   /HydroLodge/newUser:
     post:
       summary: Add new user account
@@ -173,9 +177,12 @@ paths:
           # UNCLEAR
       responses:
         '200':
-          description: Success, returns array of unit objects # CONFIRM THIS
+          description: Success, returns array of unit objects
           content:
-            # UNCERTAIN
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/Unit'
         '400':
           description: Malformed request body 
         '404':
@@ -220,7 +227,7 @@ paths:
           desciption: Server-side error
   /HydroLodge/PlantType/:plantTypeID:
     get:
-      summary: Get existing plant type # CLARIFY
+      summary: Get existing plant type
       parameters:
         - plantTypeID: id
           in: path
@@ -238,6 +245,99 @@ paths:
           desciption: Cannot find requested plant type
         '500':
           desciption: Server-side error
+  /HydroLodge/GetSensorData:
+    get:
+      summary: Get sensor data. Send an empty object to receive new sensor data, or a valid SensorData object to receive updated sensor data
+      requestBody:
+        required: true
+        content:
+          applicaiton/json:
+            schema:
+              $ref: '#/components/schemas/SensorData'
+      responses:
+        '200':
+          desciption: Success, returns SensorData object
+          content:
+            applicaiton/json:
+            schema:
+              $ref: '#/components/schemas/SensorData'
+        '500':
+          desciption: Server-side error
+  /HydroLodge/GetArticleCategories:
+    get:
+      summary: Get article categories
+      responses:
+        '200':
+          description: Success, returns WordPress categories
+          content:
+            # UNSURE
+        '500':
+          desciption: Server-side error
+  /HydroLodge/GetArticleList/:categoryID:
+    get:
+      summary: Get list of articles by category ID
+      parameters:
+        - categoryID:
+          in: path
+          description: Category ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          desciption: Success, returns list of articles
+          content:
+            # UNSURE
+        '400':
+          desciption: Malformed request
+        '404':
+          desciption: Cannot find requested article
+        '500':
+          desciption: Server-side error
+  /HydroLodge/GetArticle/:articleID:
+    get:
+      summary: Get individual article by article ID
+      parameters:
+        - articleID:
+            in: path
+            description: Article ID
+            required: true
+            schema:
+              type: integer
+              format: int64
+      responses:
+        '200':
+          description: Success, returns article
+          content:
+            # UNSURE
+        '400':
+          description: Malformed request
+        '404':
+          desciption: Cannot find requested article
+        '500':
+          description: Server-side error
+  /HydroLodge/SearchArticle:
+    post:
+      summary: Get list of articles by search term. Searche by title
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                searchTerm:
+                  type: string
+      responses:
+        '200':
+          description: Success, returns list of articles
+          content:
+            # UNSURE
+        '400':
+          description: Malformed request body
+        '500':
+          description: Server-side error
 components:
   schemas:
     User:
@@ -257,7 +357,6 @@ components:
           type: datetime
         lastUpdatedDate:
           type: datetime
-        # unsure if relation will be included in response object
     UnitPlant:
       type: object
       properties:
@@ -267,7 +366,6 @@ components:
           type: string
         creationDate:
           type: datetime
-        # unsure if relation will be included in response object
     Unit:
       type: object
       properties:
@@ -277,5 +375,18 @@ components:
           type: string
         creationDate:
           type: datetime
-        # unsure if relation will be included in response object
-
+    SensorData:
+      type: object
+      properties:
+        waterLevel: 
+          type: double
+        temperature:
+          type: double
+        humidity:
+          type: double
+        phLevel:
+          type: double
+        VWC:
+          type: double
+        UnitId:
+          type: integer
