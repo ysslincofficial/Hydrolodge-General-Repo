@@ -18,7 +18,14 @@ paths:
         content:
           applicaiton/json:
             schema:
-              $ref: '#/components/schemas/User'
+              type: object
+              properties: 
+                userAccountId:
+                  type: integer
+                username:
+                  type: string
+                email:
+                  type: string
       responses:
         '200':
           description: Success, returns new user object
@@ -34,7 +41,12 @@ paths:
       requestBody:
         reqiured: true
         content:
-          # UNCLEAR
+          applicaiton/json:
+            schema:
+              type: object
+              properties:
+                UserAccountId:
+                  type: integer
       responses:
         '200':
           desciption: Success, returns requested user object
@@ -74,7 +86,11 @@ paths:
       requestBody:
         required: true
         content:
-          # UNCLEAR
+          application/json:
+            type: object
+            properties:
+              UserAccountId:
+                type: integer
         responses:
           '201':
             desciption: Success, deletion complete
@@ -92,10 +108,21 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitPlant'
+              type: object
+              properties:
+                unitId:
+                  type: integer
+                plantTypeId:
+                  type: integer
+                plantName:
+                  type: string
       responses:
         '200':
           desciption: Success, returns new unit plant object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnitPlant'
         '400':
           desciption: Malformed request body
         '500':
@@ -106,7 +133,15 @@ paths:
       requestBody:
         required: true
         content:
-          # UNCLEAR
+          content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                unitId:
+                  type: integer
+                plantName:
+                  type: integer
       responses:
         '200':
           desciption: Success, returns updated unit plant object
@@ -126,7 +161,10 @@ paths:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/UnitPlant'
+            type: object
+            properties:
+              plantId:
+                type: integer
       responses:
         '200':
           desciption: Success, deletion complete
@@ -142,10 +180,19 @@ paths:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/Unit'
+            type: object
+            properties:
+              userAccountId:
+                type: integer
+              unitName:
+                type: string
       responses:
         '200':
           desciption: Success, returns new unit object
+          content:
+            applicaiton/json:
+              schema:
+                $ref: '#/components/schemas/Unit'
         '500':
           desciption: Server-side error
   /HydroLodge/GetUnit:
@@ -154,7 +201,12 @@ paths:
       requestBody:
         required: true
         content:
-          # UNCLEAR
+          applicaiton/json:
+            schema:
+              type: object
+              properties:
+                UnitId:
+                  type: integer
       responses:
         '200':
           description: Success, returns unit object
@@ -174,15 +226,21 @@ paths:
       requestBody:
         required: true
         content:
-          # UNCLEAR
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserAccountId:
+                  type: integer
       responses:
         '200':
           description: Success, returns array of unit objects
           content:
-            schema:
-              type: array
-              items:
-                $ref: '#/components/schemas/Unit'
+            applicaiton/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Unit'
         '400':
           description: Malformed request body 
         '404':
@@ -195,7 +253,14 @@ paths:
       requestBody:
         required: true
         content:
-          # UNCLEAR
+          application/json:
+            schema:
+              type: object
+              properties:
+                unitID:
+                  type: integer
+                unitName:
+                  type: string
       responses:
         '200':
           desciption: Success, returns updated unit object
@@ -215,7 +280,12 @@ paths:
       requestBody:
         required: true
         content:
-          # UNCLEAR
+          application/json:
+            schema:
+              type: object
+              properties:
+                UnitId:
+                  type: integer
       responses:
         '200':
           desciption: Success, deletion complete
@@ -239,6 +309,10 @@ paths:
       responses:
         '200':
           desciption: Success, returns plant tye object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlantType'
         '400':
           desciption: Malfored request body
         '404':
@@ -270,7 +344,7 @@ paths:
         '200':
           description: Success, returns WordPress categories
           content:
-            # UNSURE
+            # UNSURE, TBD
         '500':
           desciption: Server-side error
   /HydroLodge/GetArticleList/:categoryID:
@@ -288,7 +362,7 @@ paths:
         '200':
           desciption: Success, returns list of articles
           content:
-            # UNSURE
+            # UNSURE, TBD
         '400':
           desciption: Malformed request
         '404':
@@ -390,3 +464,16 @@ components:
           type: double
         UnitId:
           type: integer
+    PlantType:
+      type: object
+      properties:
+        plantTypeID:
+          type: integer
+        plantName:
+          type: string
+        growthStage:
+          type: string
+        plantDescription:
+          type: string
+        plantEducationalInfo:
+          type: string
