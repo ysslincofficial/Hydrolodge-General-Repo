@@ -20,11 +20,15 @@ paths:
             schema:
               type: object
               properties: 
-                userAccountId:
+                UserAccountID:
                   type: integer
-                username:
+                FirstName:
                   type: string
-                email:
+                LastName:
+                  type: string
+                EmailAddress:
+                  type: string
+                AccountPassword:
                   type: string
       responses:
         '200':
@@ -110,11 +114,11 @@ paths:
             schema:
               type: object
               properties:
-                unitId:
+                UnitID:
                   type: integer
-                plantTypeId:
+                PlantTypeID:
                   type: integer
-                plantName:
+                PlantName:
                   type: string
       responses:
         '200':
@@ -138,9 +142,9 @@ paths:
             schema:
               type: object
               properties:
-                unitId:
+                UnitID:
                   type: integer
-                plantName:
+                PlantName:
                   type: integer
       responses:
         '200':
@@ -163,7 +167,7 @@ paths:
           schema:
             type: object
             properties:
-              plantId:
+              PlantID:
                 type: integer
       responses:
         '200':
@@ -182,9 +186,9 @@ paths:
           schema:
             type: object
             properties:
-              userAccountId:
+              UserAccountID:
                 type: integer
-              unitName:
+              UnitName:
                 type: string
       responses:
         '200':
@@ -257,9 +261,9 @@ paths:
             schema:
               type: object
               properties:
-                unitID:
+                UnitID:
                   type: integer
-                unitName:
+                UnitName:
                   type: string
       responses:
         '200':
@@ -327,7 +331,10 @@ paths:
         content:
           applicaiton/json:
             schema:
-              $ref: '#/components/schemas/SensorData'
+              type: object
+              properties:
+                SensorData:
+                  $ref: '#/components/schemas/SensorData'
       responses:
         '200':
           desciption: Success, returns SensorData object
@@ -393,7 +400,7 @@ paths:
           description: Server-side error
   /HydroLodge/SearchArticle:
     post:
-      summary: Get list of articles by search term. Searche by title
+      summary: Get list of articles by search term. Search by title
       requestBody:
         required: true
         content:
@@ -401,7 +408,7 @@ paths:
             schema:
               type: object
               properties:
-                searchTerm:
+                SearchTerm:
                   type: string
       responses:
         '200':
@@ -417,35 +424,35 @@ components:
     User:
       type: object
       properties:
-        userAccountID:
+        UserAccountID:
           type: integer
-        firstName:
+        FirstName:
           type: string
-        lastName:
+        LastName:
           type: string
-        emailAddress:
+        EmailAddress:
           type: string
-        accountPassword:
+        AccountPassword:
           type: string
-        creationDate:
+        CreationDate:
           type: datetime
-        lastUpdatedDate:
+        LastUpdatedDate:
           type: datetime
     UnitPlant:
       type: object
       properties:
         PlantId:
           type: integer
-        plantName:
+        PlantName:
           type: string
         creationDate:
           type: datetime
     Unit:
       type: object
       properties:
-        unitID:
+        UnitID:
           type: integer
-        unitName:
+        UnitName:
           type: string
         creationDate:
           type: datetime
@@ -453,27 +460,41 @@ components:
       type: object
       properties:
         waterLevel: 
-          type: double
+          schema:
+            $ref: '#/components/schemas/SensorDataItem'
         temperature:
-          type: double
+          schema:
+            $ref: '#/components/schemas/SensorDataItem'
         humidity:
-          type: double
+          schema:
+            $ref: '#/components/schemas/SensorDataItem'
         phLevel:
-          type: double
-        VWC:
-          type: double
-        UnitId:
-          type: integer
+          type: object
+          properties:
+            sensorReading:
+              type: string
+            sensorData:
+              type: double
+        soilMoisture:
+          schema:
+            $ref: '#/components/schemas/SensorDataItem'
+    SensorDataItem:
+      type: object
+      properties:
+        sensorReading:
+          type: string
+        sensorData:
+          type: number
     PlantType:
       type: object
       properties:
-        plantTypeID:
+        PlantTypeID:
           type: integer
-        plantName:
+        PlantName:
           type: string
-        growthStage:
+        GrowthStage:
           type: string
-        plantDescription:
+        PlantDescription:
           type: string
-        plantEducationalInfo:
+        PlantEducationalInfo:
           type: string
