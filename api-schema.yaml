@@ -39,18 +39,17 @@ paths:
                 $ref: '#/components/schemas/User'
         '500':
           description: Server-side error
-  /HydroLodge/GetUserAccount:
+  /HydroLodge/GetUserAccount/:UserAccountID:
     get:
       summary: Get existing user account
-      requestBody:
-        reqiured: true
-        content:
-          applicaiton/json:
-            schema:
-              type: object
-              properties:
-                UserAccountId:
-                  type: integer
+      parameters:
+        - UserAccountID: id
+          in: path
+          description: User Account ID
+          required: true
+          schema:
+            type: integer
+            format: int64
       responses:
         '200':
           desciption: Success, returns requested user object
@@ -199,18 +198,17 @@ paths:
                 $ref: '#/components/schemas/Unit'
         '500':
           desciption: Server-side error
-  /HydroLodge/GetUnit:
+  /HydroLodge/GetUnit/:UnitID:
     get:
       summary: Get existing unit
-      requestBody:
-        required: true
-        content:
-          applicaiton/json:
-            schema:
-              type: object
-              properties:
-                UnitId:
-                  type: integer
+      parameters:
+        - UnitID: id
+          in: path
+          description: Unit ID
+          required: true
+          schema:
+            type: integer
+            format: int64
       responses:
         '200':
           description: Success, returns unit object
@@ -295,6 +293,56 @@ paths:
           desciption: Success, deletion complete
         '400':
           desciption: Malformed request body
+        '404':
+          desciption: Cannot find requrested unit
+        '500':
+          desciption: Server-side error
+  /HydroLodge/GetUserUnitPlants/:UnitID:
+    get:
+      summary: Get the plants of a unit
+      parameters:
+        - UnitID: id
+          in: path
+          description: Unit ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          desciption: Success, returns array of Plant Objects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UnitPlant'
+        '400':
+          desciption: Malformed request
+        '404':
+          desciption: Cannot find requrested unit
+        '500':
+          desciption: Server-side error
+  /HydroLodge/GetUserUnitPlant/:PlantID:
+    get:
+      summary: Get specific plant
+      parameters:
+        - UnitID: id
+          in: path
+          description: Plant ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          desciption: Success, returns Plant object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnitPlant'
+        '400':
+          desciption: Malformed request
         '404':
           desciption: Cannot find requrested unit
         '500':
@@ -441,7 +489,7 @@ components:
     UnitPlant:
       type: object
       properties:
-        PlantId:
+        PlantID:
           type: integer
         PlantName:
           type: string
