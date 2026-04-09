@@ -222,18 +222,17 @@ paths:
           description: Cannot find requested unit
         '500':
           description: Server-side error
-  /HydroLodge/GetUserUnits:
+  /HydroLodge/GetUserUnits/:UserAccountID:
     get:
       summary: Gets all units associated with a user ID
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                UserAccountId:
-                  type: integer
+      parameters:
+        - UserAccountID: id
+          in: path
+          description: User Account ID
+          required: true
+          schema:
+            type: integer
+            format: int64
       responses:
         '200':
           description: Success, returns array of unit objects
@@ -244,7 +243,7 @@ paths:
                 items:
                   $ref: '#/components/schemas/Unit'
         '400':
-          description: Malformed request body 
+          description: Malformed request
         '404':
           description: Cannot find user id 
         '500':
