@@ -1,5 +1,5 @@
-# Hydro Lodge Coordination Repository
+# Hydro Lodge API Schema
 
-This repository contains project-related coordination and supporting materials for the [Hydro Lodge project](https://github.com/ysslincofficial/Hydro-Lodge-App). It is not the companion app or sensor implementation.
+This repository contains `api-schema.yaml`, a draft OpenAPI description of planned Hydro Lodge server endpoints. It is a reference document, not a running API implementation. The schema contains unfinished and inconsistent entries; verify actual behavior against the [server repository](https://github.com/ysslincofficial/Hydrolodge_Server) before relying on an endpoint.
 
-For the project mission, current status, app preview, related repositories, and governing license, use the [Hydro Lodge project gateway](https://github.com/ysslincofficial/Hydro-Lodge-App).
+The overall project mission and component status are described separately in the [Hydro Lodge project overview](https://github.com/ysslincofficial/Hydro-Lodge-App/blob/main/PROJECT_OVERVIEW.md).
