@@ -4,6 +4,10 @@ This repository contains `api-schema.yaml`, a draft OpenAPI description of plann
 
 The overall project mission and component status are described separately in the [Hydro Lodge project overview](https://github.com/ysslincofficial/Hydro-Lodge).
 
+## Support this work
+
+Support the development of YSSL projects through [GitHub Sponsors](https://github.com/sponsors/ysslincofficial).
+
 ## License
 
 Original Hydro Lodge project materials are governed by the single [Hydro Lodge project MIT License](https://github.com/ysslincofficial/Hydro-Lodge-App/blob/main/LICENSE). The license applies to materials YSSL Inc. owns or is authorized to license; third-party materials remain subject to their own terms.
