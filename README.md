@@ -1,5 +1,4 @@
-# Hydro Lodge API Schema
-
+# Overview
 This repository contains `api-schema.yaml`, a draft OpenAPI description of planned Hydro Lodge server endpoints. It is a reference document, not a running API implementation or a complete, validated contract. The schema contains unfinished and inconsistent entries; verify actual behavior against the [server repository](https://github.com/ysslincofficial/Hydrolodge-Server) before relying on an endpoint.
 
 The overall project mission and component status are described separately in the [Hydro Lodge project overview](https://github.com/ysslincofficial/Hydro-Lodge).
